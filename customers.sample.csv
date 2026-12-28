@@ -1,0 +1,5 @@
+﻿name,email,booking_date,booking_time,opted_in
+Aarav Sharma,aarav@example.com,2026-12-29,19:30,yes
+Priya Singh,priya@example.com,2026-12-29,20:00,yes
+Rohan Mehta,rohan@example.com,2026-12-30,13:00,no
+Sara Khan,sara@example.com,2026-12-30,21:00,yes

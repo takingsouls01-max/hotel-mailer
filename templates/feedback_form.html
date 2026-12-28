@@ -1,0 +1,16 @@
+{% extends "page_base.html" %}
+{% block content %}
+<h2>How was your visit, {{ name }}?</h2>
+<p>Choose a star rating and, if you like, tell us more. It takes ten seconds.</p>
+
+<form method="post">
+  <div class="stars">
+    {% for n in [5, 4, 3, 2, 1] %}
+    <input type="radio" name="rating" id="s{{ n }}" value="{{ n }}" {% if n == selected %}checked{% endif %}>
+    <label for="s{{ n }}" title="{{ n }} star{{ 's' if n > 1 }}">&#9733;</label>
+    {% endfor %}
+  </div>
+  <textarea name="comment" maxlength="1000" placeholder="What did you love? What could we do better? (optional)"></textarea>
+  <button type="submit">Send my feedback</button>
+</form>
+{% endblock %}

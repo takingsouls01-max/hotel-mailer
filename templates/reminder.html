@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ hotel_name }}</title>
+</head>
+<body style="margin:0;padding:0;background:#0f3d2e;font-family:Georgia,'Times New Roman',serif;">
+  <!-- Hidden preview text shown in the inbox list -->
+  <div style="display:none;max-height:0;overflow:hidden;color:#0f3d2e;">
+    Your table is booked for {{ booking_date }} at {{ booking_time }}. Season's greetings from {{ hotel_name }}!
+  </div>
+
+  <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:#0f3d2e;padding:28px 12px;">
+    <tr><td align="center">
+
+      <table width="600" cellpadding="0" cellspacing="0" role="presentation" style="max-width:600px;width:100%;background:#fffdf8;border-radius:14px;overflow:hidden;border:2px solid #c9a227;">
+
+        <!-- Snow strip -->
+        <tr>
+          <td style="background:#b3202e;color:#ffffff;text-align:center;padding:8px 0;font-size:14px;letter-spacing:10px;font-family:Arial,sans-serif;">
+            &#10052; &#10052; &#10052; &#10052; &#10052; &#10052; &#10052;
+          </td>
+        </tr>
+
+        <!-- Header -->
+        <tr>
+          <td align="center" style="background:#b3202e;padding:10px 24px 30px 24px;">
+            <div style="font-size:42px;line-height:1;">&#127876;</div>
+            <h1 style="margin:10px 0 4px 0;font-size:34px;color:#ffffff;letter-spacing:1px;font-weight:normal;">{{ hotel_name }}</h1>
+            <p style="margin:0;color:#f5d97a;font-size:15px;letter-spacing:3px;text-transform:uppercase;font-family:Arial,sans-serif;">
+              Season's Greetings
+            </p>
+          </td>
+        </tr>
+
+        <!-- Gold divider -->
+        <tr><td style="background:#c9a227;height:4px;font-size:0;line-height:0;">&nbsp;</td></tr>
+
+        <!-- Body -->
+        <tr>
+          <td style="padding:34px 36px 10px 36px;color:#2b2b2b;font-size:17px;line-height:1.65;">
+            <p style="margin:0 0 14px 0;font-size:22px;color:#0f3d2e;">Dear {{ guest_name }},</p>
+            <p style="margin:0 0 18px 0;">
+              The holiday season is here, and we couldn't be happier to host you.
+              This is a warm reminder of your upcoming reservation.
+            </p>
+          </td>
+        </tr>
+
+        <!-- Booking card -->
+        <tr>
+          <td style="padding:0 36px 8px 36px;">
+            <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:#f3f8f4;border:1px solid #cfe3d6;border-left:5px solid #0f3d2e;border-radius:8px;">
+              <tr>
+                <td style="padding:18px 22px;font-family:Arial,sans-serif;">
+                  <table width="100%" cellpadding="0" cellspacing="0" role="presentation">
+                    <tr>
+                      <td style="font-size:12px;color:#6b7f74;text-transform:uppercase;letter-spacing:2px;padding-bottom:4px;">Date</td>
+                      <td style="font-size:12px;color:#6b7f74;text-transform:uppercase;letter-spacing:2px;padding-bottom:4px;">Time</td>
+                    </tr>
+                    <tr>
+                      <td style="font-size:20px;color:#0f3d2e;font-weight:bold;">{{ booking_date }}</td>
+                      <td style="font-size:20px;color:#0f3d2e;font-weight:bold;">{{ booking_time }}</td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        {% if offer %}
+        <!-- Offer ribbon -->
+        <tr>
+          <td style="padding:22px 36px 4px 36px;">
+            <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="background:#b3202e;border-radius:10px;border:2px dashed #f5d97a;">
+              <tr>
+                <td align="center" style="padding:22px 20px;color:#ffffff;">
+                  <div style="font-family:Arial,sans-serif;font-size:12px;letter-spacing:3px;color:#f5d97a;text-transform:uppercase;">&#127873; Festive Gift For You</div>
+                  <div style="font-size:23px;margin-top:8px;line-height:1.35;">{{ offer }}</div>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        {% endif %}
+
+        <!-- Call to action -->
+        <tr>
+          <td align="center" style="padding:28px 36px 8px 36px;font-size:16px;color:#2b2b2b;line-height:1.6;">
+            Need to change your plans? We're happy to help.
+          </td>
+        </tr>
+        <tr>
+          <td align="center" style="padding:6px 36px 30px 36px;">
+            <a href="mailto:{{ reply_to }}?subject=Reservation%20{{ booking_date }}"
+               style="display:inline-block;background:#0f3d2e;color:#ffffff;text-decoration:none;font-family:Arial,sans-serif;font-size:15px;letter-spacing:1px;padding:14px 34px;border-radius:30px;border:2px solid #c9a227;">
+              Contact Us About Your Booking
+            </a>
+          </td>
+        </tr>
+
+        <!-- Sign-off -->
+        <tr>
+          <td style="padding:0 36px 30px 36px;color:#2b2b2b;font-size:17px;line-height:1.6;">
+            Wishing you joy, warmth and delicious moments this holiday season.<br><br>
+            <span style="color:#b3202e;font-style:italic;">Warm wishes,</span><br>
+            <b style="color:#0f3d2e;">The {{ hotel_name }} Team</b>
+          </td>
+        </tr>
+
+        <!-- Footer -->
+        <tr>
+          <td align="center" style="background:#0f3d2e;color:#bcd3c6;padding:20px 24px;font-family:Arial,sans-serif;font-size:12px;line-height:1.7;">
+            <span style="color:#f5d97a;letter-spacing:6px;">&#10052; &#10052; &#10052;</span><br>
+            You are receiving this email because you made a reservation with {{ hotel_name }}.<br>
+            Prefer not to receive these? Just reply with "unsubscribe" and we'll remove you right away.
+          </td>
+        </tr>
+      </table>
+
+    </td></tr>
+  </table>
+</body>
+</html>

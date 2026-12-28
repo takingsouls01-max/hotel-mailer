@@ -1,0 +1,7 @@
+.env
+mailer.db
+logs/
+__pycache__/
+*.pyc
+# real guest data must never be committed; customers.sample.csv is the demo file
+customers.csv

@@ -1,0 +1,21 @@
+{% extends "page_base.html" %}
+{% block content %}
+{% if missing %}
+  <h2>Link not found</h2>
+  <p>This feedback link isn't valid. It may have been copied incompletely. Please use the button in your email again.</p>
+{% elif already %}
+  <h2>Thank you, {{ name }}</h2>
+  <p>We already received your feedback ({{ rating }} of 5 stars). We appreciate it!</p>
+{% elif rating >= 4 %}
+  <h2>Thank you, {{ name }}! &#127881;</h2>
+  <p>We're delighted you enjoyed your visit. Your feedback means a lot to our team.
+     We hope to welcome you back very soon, and wish you a joyful holiday season.</p>
+{% elif rating == 3 %}
+  <h2>Thank you, {{ name }}</h2>
+  <p>Thanks for your honest feedback. We'll use it to do better next time.</p>
+{% else %}
+  <h2>We're sorry, {{ name }}</h2>
+  <p>We're sorry your visit didn't meet your expectations. A manager will read your message personally,
+     and we'd love the chance to make it right.</p>
+{% endif %}
+{% endblock %}
