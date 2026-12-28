@@ -14,13 +14,13 @@ from datetime import date, datetime, timedelta
 
 from dotenv import load_dotenv
 
+from feedback_db import DB_PATH  # one database file shared with the feedback feature
 from guests import load_customers
 from mailer import send_email
 from messages import plain_text, render_reminder
 
 load_dotenv()
 
-DB_PATH = "mailer.db"
 OFFER = "Enjoy a complimentary festive dessert with any main course!"
 
 
@@ -62,13 +62,13 @@ def log(conn, email, booking_date, kind, mode, status, error=None):
     conn.commit()
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description="Send tomorrow's booking reminders.")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--send-test", action="store_true", help="send everything to TEST_RECIPIENT only")
     group.add_argument("--live", action="store_true", help="send to real guest addresses")
     parser.add_argument("--today", help="pretend today is YYYY-MM-DD")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     mode = "live" if args.live else "test" if args.send_test else "dry"
     today = date.fromisoformat(args.today) if args.today else date.today()
@@ -80,7 +80,7 @@ def main():
     sent = skipped = failed = 0
     print(f"[{mode.upper()}] Reminders for {tomorrow}\n")
 
-    for guest in load_customers("customers.csv"):
+    for guest in load_customers():
         name, email = guest["name"], guest["email"]
 
         if guest["opted_in"] != "yes":

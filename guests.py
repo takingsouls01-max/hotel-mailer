@@ -1,14 +1,16 @@
 import csv
 from datetime import date, timedelta
 
+from paths import CUSTOMERS_PATH
 
-def load_customers(path):
-    with open(path, newline="", encoding="utf-8-sig") as f:
+
+def load_customers(path=None):
+    with open(path or CUSTOMERS_PATH, newline="", encoding="utf-8-sig") as f:
         return list(csv.DictReader(f))
 
 
 if __name__ == "__main__":
-    customers = load_customers("customers.csv")
+    customers = load_customers()
     tomorrow = (date.today() + timedelta(days=1)).isoformat()
 
     print(f"Reminders for {tomorrow}:\n")

@@ -30,13 +30,13 @@ def render_feedback_email(guest, hotel, token, base_url):
     )
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description="Send feedback requests.")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--send-test", action="store_true")
     group.add_argument("--live", action="store_true")
     parser.add_argument("--today", help="pretend today is YYYY-MM-DD")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     mode = "live" if args.live else "test" if args.send_test else "dry"
     today = (date.fromisoformat(args.today) if args.today else date.today()).isoformat()
@@ -48,7 +48,7 @@ def main():
     sent = skipped = failed = 0
     print(f"[{mode.upper()}] Feedback requests for visits on {today}\n")
 
-    for guest in load_customers("customers.csv"):
+    for guest in load_customers():
         name, email = guest["name"], guest["email"]
         if guest["opted_in"] != "yes":
             print(f"  skip   {name}: no consent")

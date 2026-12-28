@@ -1,4 +1,4 @@
-# Hotel Mailer
+﻿# Hotel Mailer
 
 Automated guest emails for hotels and restaurants, written in Python.
 
@@ -12,14 +12,14 @@ Built as a freelancing portfolio project. The email theme is Christmas; the temp
 ## How it works
 
 ```
-customers.csv ──> run_daily.py ───────────> reminder email ──> guest
-              └─> send_feedback.py ──────> feedback email ──> guest
-                         │                                        │ clicks a star
-                         ▼                                        ▼
-                    mailer.db  <────────── feedback_app.py (Flask page)
-                         │
-                         ▼
-                     report.py  ──> owner summary
+customers.csv â”€â”€> run_daily.py â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€> reminder email â”€â”€> guest
+              â””â”€> send_feedback.py â”€â”€â”€â”€â”€â”€> feedback email â”€â”€> guest
+                         â”‚                                        â”‚ clicks a star
+                         â–¼                                        â–¼
+                    mailer.db  <â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ feedback_app.py (Flask page)
+                         â”‚
+                         â–¼
+                     report.py  â”€â”€> owner summary
 ```
 
 | File | Purpose |
@@ -31,7 +31,7 @@ customers.csv ──> run_daily.py ───────────> reminder e
 | `send_feedback.py` | Sends one-time feedback requests for today's visits |
 | `feedback_app.py`, `feedback_db.py` | Rating page and its database layer |
 | `report.py` | Owner summary |
-| `scheduled.py` | Entry point used by Task Scheduler; logs to `logs/mailer.log` |
+| `scheduled.py`, `jobs.py` | Daily-job entry point for Task Scheduler/cron, and the shared runner that also backs the hosted `/cron/<job>` endpoint; logs to `logs/mailer.log` |
 
 ## Setup
 
@@ -78,8 +78,7 @@ Add `--today 2026-12-29` to either sender to pretend it is another date.
 
 ## Limitations and next steps
 
-- The feedback page runs on `localhost`, so guests cannot reach it. For real use it needs to be hosted (for example PythonAnywhere or Render) and `BASE_URL` set to that address.
-- The scheduler needs an always-on machine; a hosted server would remove that dependency.
+- Locally the feedback page runs on `localhost`, so real guests cannot reach it. See [DEPLOY.md](DEPLOY.md) for hosting it on PythonAnywhere's free tier, where a protected `/cron/<job>` endpoint replaces the scheduler.
 - Planned: a weekly offers campaign with a one-click unsubscribe link, and a small admin page so owners can add guests without editing a CSV.
 
 ## Tech

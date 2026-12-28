@@ -3,13 +3,14 @@ import os
 from dotenv import load_dotenv
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from guests import load_customers  # noqa: F401  (reused later)
+from guests import load_customers
 from mailer import send_email
+from paths import TEMPLATES_DIR
 
 load_dotenv()
 
 env = Environment(
-    loader=FileSystemLoader("templates"),
+    loader=FileSystemLoader(TEMPLATES_DIR),
     autoescape=select_autoescape(["html"]),  # blocks HTML injection from guest names
 )
 
@@ -40,7 +41,7 @@ if __name__ == "__main__":
     test_to = os.environ["TEST_RECIPIENT"]
 
     # Take the first sample guest's details, but send ONLY to the test address.
-    guest = load_customers("customers.csv")[0]
+    guest = load_customers()[0]
     html = render_reminder(guest, hotel, offer="Enjoy a complimentary festive dessert with any main course!")
 
     send_email(test_to, f"Reminder: your booking at {hotel}", plain_text(guest, hotel), html=html)
